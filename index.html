@@ -52,6 +52,16 @@ h1{font:28px/1.3 "Jua";letter-spacing:-.01em;margin:0}
 .video #yt,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video .alt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#f3ebdf;padding:16px}
 .video .alt a{color:#fff}
+/* 직접 녹음한 장: 노래방 가사처럼 */
+.lyric{display:none;position:relative;height:260px;border-radius:22px;background:var(--card);border:3px solid var(--card);box-shadow:0 6px 18px rgba(80,50,30,.12);overflow:hidden}
+.recmode .video{display:none}.recmode .lyric{display:block}
+.tag{display:none;text-align:center;font-size:13px;line-height:1.5;color:var(--mute);margin:8px 0 0}.recmode .tag{display:block}.recmode .tip{display:none}
+.lyric .fade{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(var(--card),transparent 28%,transparent 72%,var(--card))}
+.lyric ol{list-style:none;margin:0;padding:0 20px;position:absolute;left:0;right:0;top:0;transition:transform .5s ease}
+.lyric li{display:flex;gap:8px;padding:8px 0;font:16px/1.5 "Gowun Dodum";color:var(--mute);opacity:.55;cursor:pointer;transition:opacity .3s,color .3s}
+.lyric li b{flex:none;width:22px;font:13px/1.9 "Jua";color:var(--mute)}
+.lyric li.on{opacity:1;color:var(--ink);font:20px/1.3 "Jua";letter-spacing:-.01em}
+.lyric li.on b{color:var(--leaf);line-height:1.5}
 .tip{font-size:13px;line-height:1.5;color:var(--mute);margin:8px 0 0;min-height:1.5em;text-align:center}
 /* 플레이어 */
 .player{position:sticky;bottom:0;background:var(--card);border-radius:28px 28px 0 0;box-shadow:0 -4px 20px rgba(80,50,30,.08);
@@ -120,6 +130,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
   </div>
 
   <div class="video" id="video"><div id="yt"></div></div>
+  <div class="lyric" id="lyric" aria-live="polite"><div class="fade"></div><ol id="lines"></ol></div>
+  <p class="tag">직접 녹음 · 개역한글</p>
+  <audio id="au" preload="metadata" playsinline></audio>
   <p class="tip" id="tip"></p>
 </main>
 
@@ -158,6 +171,9 @@ const CH=[null,
  [FULL,3169,3371],[FULL,3371,3525],[FULL,3525,3736],[FULL,3736,3942],
  ['5QKBSfPY10E'],['v6vxOZEmivs'],['T4PERAUAddc'],['Kwx0PLlFLHI'],['SICkmNtcY28'],['uRXkCpqyqR4'],['99Oivbat0wY'],['CYhw0po-_Iw'],
  ['dEw28YMLq60'],['h8siVQIenPQ'],[FULL,5959,6175]];
+
+// 직접 녹음한 장: [시작초, 끝초, 구절] (개역한글)
+const REC={1:{src:'audio/proverbs-01.m4a',v:[[2.27, 5.35, "다윗의 아들 이스라엘 왕 솔로몬의 잠언이라"], [6.48, 11.09, "이는 지혜와 훈계를 알게 하며 명철의 말씀을 깨닫게 하며"], [11.81, 19.1, "지혜롭게, 의롭게, 공평하게, 정직하게, 행할일에 대하여 훈계를 받게 하며"], [19.92, 26.41, "어리석은 자로 슬기롭게 하며 젊은 자에게 지식과 근신함을 주기위한 것이니"], [27.03, 32.5, "지혜있는 자는 듣고 학식이 더할 것이요 명철한 자는 모략을 얻을 것이라"], [33.34, 38.36, "잠언과 비유와 지혜있는 자의 말과 그 오묘한 말을 깨달으리라"], [40.03, 46.64, "여호와를 경외하는 것이 지식의 근본이어늘 미련한 자는 지혜와 훈계를 멸시하느니라"], [48.09, 52.69, "내 아들아 네 아비의 훈계를 들으며 네 어미의 법을 떠나지 말라"], [53.55, 58.01, "이는 네 머리의 아름다운 관이요 네 목의 금사슬이니라"], [59.2, 62.83, "내 아들아 악한 자가 너를 꾈지라도 좇지 말라"], [63.61, 73.52, "그들이 네게 말하기를 우리와 함께 가자 우리가 가만히 엎드렸다가 사람의 피를 흘리자 죄없는 자를 까닭없이 숨어 기다리다가"], [74.29, 80.51, "음부 같이 그들을 산 채로 삼키며 무덤에 내려가는 자 같게 통으로 삼키자"], [81.73, 86.23, "우리가 온갖 보화를 얻으며 빼앗은 것으로 우리 집에 채우리니"], [86.95, 92.71, "너는 우리와 함께 제비를 뽑고 우리가 함께 전대 하나만 두자 할지라도"], [93.62, 99.6, "내 아들아 그들과 함께 길에 다니지 말라 네 발을 금하여 그 길을 밟지 말라"], [100.33, 104.86, "대저 그 발은 악으로 달려가며 피를 흘리는데 빠름이니라"], [106.42, 110.31, "무릇 새가 그물 치는 것을 보면 헛 일이겠거늘"], [110.82, 117.72, "그들의 가만히 엎드림은 자기의 피를 흘릴 뿐이요 숨어 기다림은 자기의 생명을 해할 뿐이니"], [118.58, 124.11, "무릇 이를 탐하는 자의 길은 다 이러하여 자기의 생명을 잃게 하느니라"], [125.24, 129.09, "지혜가 길거리에서 부르며 광장에서 소리를 높이며"], [129.64, 135.84, "훤화하는 길 머리에서 소리를 지르며 성문 어귀와 성중에서 그 소리를 발하여 가로되"], [136.55, 147.59, "너희 어리석은 자들은 어리석음을 좋아하며 거만한 자들은 거만을 기뻐하며 미련한 자들은 지식을 미워하니 어느 때까지 하겠느냐"], [148.79, 155.63, "나의 책망을 듣고 돌이키라 보라 내가 나의 신을 너희에게 부어주며 나의 말을 너희에게 보이리라"], [156.79, 162.72, "내가 부를지라도 너희가 듣기 싫어 하였고 내가 손을 펼지라도 돌아보는 자가 없었고"], [163.45, 167.85, "도리어 나의 모든 교훈을 멸시하며 나의 책망을 받지 아니하였은즉"], [168.52, 174.78, "너희가 재앙을 만날 때에 내가 웃을 것이며 너희에게 두려움이 임할 때에 내가 비웃으리라"], [175.97, 184.23, "너희의 두려움이 광풍같이 임하겠고 너희의 재앙이 폭풍같이 임하리니"], [185.09, 193.45, "그 때에 너희가 나를 부르리라 그래도 내가 대답지 아니하겠고 부지런히 나를 찾으리라 그래도 나를 만나지 못하리니"], [194.36, 199.6, "대저 너희가 지식을 미워하며 여호와 경외하기를 즐거워하지 아니하며"], [200.65, 205.69, "나의 교훈을 받지 아니하고 나의 모든 책망을 업신여겼음이라"], [206.77, 210.71, "그러므로 자기 행위의 열매를 먹으며 자기 꾀에 배부르리라"], [211.52, 217.19, "어리석은 자의 퇴보는 자기를 죽이며 미련한 자의 안일은 자기를 멸망시키려니와"], [217.85, 222.95, "오직 나를 듣는 자는 안연히 살며 재앙의 두려움이 없이 평안하리라"]]}};
 
 // 성장 단계(화면에는 표시하지 않음): 이번 달에 들은 장 수 0·1·5·10·15·20·25장 → 씨앗·새싹·줄기·잎·꽃봉오리·꽃·열매
 const STAGES=[0,1,5,10,15,20,25];
@@ -307,8 +323,10 @@ const sky=()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
 };
 
-// 플레이어
+// 플레이어: 유튜브(yt) 또는 직접 녹음(au)
 let ch=TODAY,player=null,ready=false,timer=null,playing=false,credited=false;
+const au=$('au');
+const isRec=()=>!!REC[ch];
 const days=['일','월','화','수','목','금','토'];
 $('date').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일 '+days[now.getDay()]+'요일';
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -320,30 +338,70 @@ const renderGrid=()=>{
   $('grid').innerHTML=Array.from({length:31},(_,i)=>i+1).map(n=>
     '<button type="button" data-ch="'+n+'" class="'+(h.includes(n)?'heard ':'')+(n===ch?'cur ':'')+(n===TODAY?'today':'')+'" aria-label="잠언 '+n+'장'+(n===TODAY?', 오늘':'')+(h.includes(n)?', 들음':'')+'">'+n+'</button>').join('');
 };
+// 가사
+let lineIdx=-1;
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const renderLyrics=()=>{
+  lineIdx=-1;if(!isRec())return;
+  $('lines').innerHTML=REC[ch].v.map((x,i)=>'<li data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(x[2])+'</span></li>').join('');
+  showLine(0);
+};
+const showLine=i=>{
+  if(i===lineIdx)return;lineIdx=i;
+  const li=[...$('lines').children];li.forEach((el,k)=>el.classList.toggle('on',k===i));
+  const el=li[i];if(!el)return;
+  const box=$('lyric').clientHeight;
+  $('lines').style.transform='translateY('+(box/2-(el.offsetTop+el.offsetHeight/2))+'px)';
+};
+const lineAt=t=>{const v=REC[ch].v;let i=0;for(let k=0;k<v.length;k++){if(t>=v[k][0]-.3)i=k}return i};
 const render=()=>{
   $('pillTxt').textContent='잠언 '+ch+'장';$('nowTxt').textContent='잠언 '+ch+'장';
   $('title').textContent=ch===TODAY?'오늘의 잠언':'잠언 '+ch+'장';
+  document.querySelector('main').classList.toggle('recmode',isRec());
+  $('ytLink').style.visibility=isRec()?'hidden':'visible';
   $('ytLink').href=ytUrl(ch);
   const al=$('altLink');if(al){al.href=ytUrl(ch);al.textContent='유튜브에서 잠언 '+ch+'장 듣기'}
   $('prev').disabled=ch<=1;$('next').disabled=ch>=31;
   renderGrid();setProg(0,0);credited=false;
 };
-const seg=()=>{const [,st,en]=CH[ch];const d=player&&ready?player.getDuration():0;return {st:st||0,en:en||d}};
+const seg=()=>{
+  if(isRec())return {st:0,en:au.duration||0};
+  const [,st,en]=CH[ch];const d=player&&ready?player.getDuration():0;return {st:st||0,en:en||d};
+};
+const curTime=()=>isRec()?au.currentTime:(ready?player.getCurrentTime():0);
 const setProg=(t,d)=>{
   const p=d>0?Math.min(100,Math.max(0,t/d*100)):0;
   $('fill').style.width=p+'%';$('knob').style.left=p+'%';
   $('cur').textContent=fmt(t);$('dur').textContent=fmt(d);$('prog').setAttribute('aria-valuenow',Math.round(p));
 };
 const tick=()=>{
-  if(!ready)return;const {st,en}=seg();const t=player.getCurrentTime()-st,d=en-st;setProg(t,d);
+  if(!isRec()&&!ready)return;
+  const {st,en}=seg();const t=curTime()-st,d=en-st;setProg(t,d);
+  if(isRec())showLine(lineAt(au.currentTime));
   if(!credited&&d>0&&t/d>=.9){credited=true;markHeard(ch)}
 };
 const load=play=>{
-  render();if(!ready)return;
+  render();
+  if(isRec()){
+    if(ready)player.pauseVideo();
+    au.src=REC[ch].src;au.load();renderLyrics();
+    if(play)au.play().catch(()=>setPlaying(false));
+    return;
+  }
+  au.pause();au.removeAttribute('src');au.load();
+  if(!ready)return;
   const [id,st,en]=CH[ch];const o={videoId:id};if(st)o.startSeconds=st;if(en)o.endSeconds=en;
   play?player.loadVideoById(o):player.cueVideoById(o);
 };
 const go=c=>{if(c<1||c>31)return;ch=c;load(playing)};
+
+// 직접 녹음 재생 이벤트
+au.addEventListener('play',()=>{setPlaying(true);sky();$('tip').textContent=''});
+au.addEventListener('pause',()=>{if(isRec())setPlaying(false)});
+au.addEventListener('timeupdate',tick);
+au.addEventListener('loadedmetadata',tick);
+au.addEventListener('ended',()=>{setPlaying(false);if(!credited){credited=true;markHeard(ch)}});
+$('lines').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;au.currentTime=REC[ch].v[+li.dataset.i][0];if(au.paused)au.play();tick()});
 
 const embedOk=(()=>{try{return window.self===window.top}catch(e){return false}})();
 function fallback(){$('video').innerHTML='<div class="alt"><div>여기서는 영상을 바로 띄울 수 없어요.<br><a id="altLink" href="'+ytUrl(ch)+'" target="_blank" rel="noopener">유튜브에서 잠언 '+ch+'장 듣기</a></div></div>'}
@@ -351,8 +409,9 @@ if(embedOk){
   window.onYouTubeIframeAPIReady=()=>{
     const [id,st,en]=CH[ch];
     player=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1,start:st||undefined,end:en||undefined},
-      events:{onReady:()=>{ready=true;tick()},
+      events:{onReady:()=>{ready=true;if(isRec())player.pauseVideo();else tick()},
         onStateChange:e=>{
+          if(isRec())return;
           if(e.data===1){setPlaying(true);sky();$('tip').textContent='';clearInterval(timer);timer=setInterval(tick,500)}
           else{if(e.data===2||e.data===0||e.data===5)setPlaying(false);clearInterval(timer);tick()}
           if(e.data===0&&!credited){credited=true;markHeard(ch)}
@@ -362,6 +421,7 @@ if(embedOk){
 }else fallback();
 
 $('play').addEventListener('click',()=>{
+  if(isRec()){if(au.paused)au.play().catch(()=>{});else au.pause();return}
   if(!ready){const a=document.createElement('a');a.href=ytUrl(ch);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
   if(playing){player.pauseVideo();return}
   player.playVideo();
@@ -370,8 +430,10 @@ $('play').addEventListener('click',()=>{
 $('prev').addEventListener('click',()=>go(ch-1));
 $('next').addEventListener('click',()=>go(ch+1));
 $('prog').addEventListener('click',e=>{
-  if(!ready)return;const r=e.currentTarget.getBoundingClientRect();const {st,en}=seg();
-  player.seekTo(st+(en-st)*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),true);tick();
+  const r=e.currentTarget.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  if(isRec()){if(au.duration)au.currentTime=au.duration*f;tick();return}
+  if(!ready)return;const {st,en}=seg();
+  player.seekTo(st+(en-st)*f,true);tick();
 });
 const openSheet=on=>{$('sheet').classList.toggle('on',on);if(on)$('grid').querySelector('.cur')?.focus()};
 $('pill').addEventListener('click',()=>openSheet(true));
@@ -380,7 +442,7 @@ $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')openSheet(false
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openSheet(false);go(Number(b.dataset.ch))});
 $('today').addEventListener('click',()=>{openSheet(false);go(TODAY)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openSheet(false)});
-renderGarden(false);render();
+renderGarden(false);load(false);
 requestAnimationFrame(()=>{if(data.b31===TODAY_STR)butterfly(true);if(streak()>=7)ladybug(false)});
 }
 </script>
