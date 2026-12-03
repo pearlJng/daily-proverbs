@@ -42,8 +42,8 @@ main::before{content:"";flex:2}main::after{content:"";flex:3}
 h1{font:28px/1.3 "Jua";letter-spacing:-.01em;margin:0}
 /* 제목 옆 화분 */
 .date{margin:16px 0 2px}
-.head{display:flex;align-items:flex-end;gap:8px;height:36px;margin:0 0 18px}
-.pot{width:40px;height:56px;flex:none;margin-bottom:var(--potBase,6px)}
+.head{position:relative;display:flex;align-items:flex-end;gap:8px;height:36px;margin:0 0 18px}
+.pot{width:40px;height:56px;flex:none;margin-bottom:var(--potBase,6px);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pot svg{width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
 .pot.pop svg{animation:pop .7s ease}
 @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-5deg)}70%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}
@@ -76,7 +76,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .sheet.on{display:flex}
 .sheet .in{width:100%;max-width:480px;margin:0 auto;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
 .sheet h2{font:20px/1.3 "Jua";margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
-.sheet h2 button{border:0;background:none;color:var(--mute);font:16px "Gowun Dodum";min-height:44px;cursor:pointer}
+.sheet h2 button{border:0;background:var(--soft);color:var(--ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.sheet h2 button svg{width:16px;height:16px}
 .sheet .cap{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .grid button{position:relative;isolation:isolate;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px "Jua";cursor:pointer}
@@ -86,7 +87,23 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 /* 선택된 장: 연두 배경 + 초록 테두리 (입체감 없음) */
 .grid .cur{border-color:var(--leaf);background:light-dark(#eef7e6,#2c3a25)}
 .back{margin-top:12px;width:100%;min-height:48px;border-radius:16px;border:0;background:var(--soft);color:var(--ink);font:16px "Jua";cursor:pointer}
-@media (prefers-reduced-motion:reduce){.pot.pop svg{animation:none}}
+/* 이스터에그 */
+.pot .hap{display:none}.pot.happy .hap{display:inline}.pot.happy .eye{display:none}
+.pot.wig svg{animation:wig .6s ease}
+@keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-4deg)}}
+.fx{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-150%);opacity:0;pointer-events:none;
+ background:var(--card);border:2px solid var(--line);border-radius:999px;padding:10px 18px;font:16px/1.3 "Jua";letter-spacing:-.01em;
+ box-shadow:0 8px 24px rgba(80,50,30,.15);transition:transform .4s,opacity .4s;z-index:10;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.sky{position:fixed;inset:0 0 auto 0;height:180px;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s}
+.sky.on{opacity:1}
+.sky .st{position:absolute;width:10px;height:10px;background:var(--sun);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+.sky .sun{position:absolute;right:12%;top:70px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#ffd772 55%,rgba(255,215,114,0) 72%);transform:translateY(40px);transition:transform 2.4s ease}
+.sky.on .sun{transform:translateY(0)}
+.bar,main,.player{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.pot.pop svg,.pot.wig svg,.sky .st{animation:none}.sky .sun{transition:none}}
 </style>
 </head>
 <body>
@@ -121,12 +138,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="장 선택">
   <div class="in">
-    <h2>잠언 장 선택 <button type="button" id="close">닫기</button></h2>
+    <h2>잠언 장 선택 <button type="button" id="close" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></h2>
     <p class="cap">초록 잎은 이번 달에 들은 장이에요</p>
     <div class="grid" id="grid"></div>
     <button type="button" class="back" id="today">오늘 장으로</button>
   </div>
 </div>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -172,18 +192,119 @@ const potSvg=i=>{
    '<path d="M27 70h46l-5 24a4 4 0 0 1-4 3H36a4 4 0 0 1-4-3z" fill="var(--pot)"/>'+
    '<rect x="24" y="64" width="52" height="10" rx="5" fill="var(--potD)"/>'+
    '<ellipse cx="50" cy="66.5" rx="22" ry="3" fill="#7a4e33"/>'+
-   '<circle cx="42" cy="84" r="1.6" fill="#3b2f2a"/><circle cx="58" cy="84" r="1.6" fill="#3b2f2a"/>'+
+   '<g class="eye"><circle cx="42" cy="84" r="1.6" fill="#3b2f2a"/><circle cx="58" cy="84" r="1.6" fill="#3b2f2a"/></g>'+
+   '<g class="hap" stroke="#3b2f2a" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M39.6 84.6q2.4-2.6 4.8 0"/><path d="M55.6 84.6q2.4-2.6 4.8 0"/></g>'+
    '<path d="M47 87q3 2.6 6 0" stroke="#3b2f2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
-   '<ellipse cx="38.5" cy="88" rx="2.6" ry="1.5" fill="#f4a7b9" opacity=".8"/><ellipse cx="61.5" cy="88" rx="2.6" ry="1.5" fill="#f4a7b9" opacity=".8"/></svg>';
+   '<g fill="#f4a7b9" style="opacity:var(--bl,.8)"><ellipse cx="38.5" cy="88" rx="2.6" ry="1.5" style="transform-box:fill-box;transform-origin:center;transform:scale(var(--bs,1))"/><ellipse cx="61.5" cy="88" rx="2.6" ry="1.5" style="transform-box:fill-box;transform-origin:center;transform:scale(var(--bs,1))"/></g></svg>';
 };
 const renderGarden=bump=>{
   $('pot').innerHTML=potSvg(stageOf(heard().length));
   if(bump){$('pot').classList.remove('pop');void $('pot').offsetWidth;$('pot').classList.add('pop')}
 };
 const markHeard=c=>{
+  // 연속 기록(무당벌레)·31장(나비)은 다시 들은 장도 셈
+  const sBefore=streak();logDay();
+  if(c===31){const first=data.b31!==TODAY_STR;data.b31=TODAY_STR;store(data);if(first)butterfly(true)}
+  if(sBefore<7&&streak()>=7)ladybug(true);
   const h=heard();if(h.includes(c))return;
   const before=stageOf(h.length);h.push(c);data.months[MONTH]=h;store(data);
   renderGarden(stageOf(h.length)>before);renderGrid();
+};
+
+/* ===== 이스터에그 ===== */
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY_STR=dstr(now);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const logDay=()=>{data.days=(data.days||[]).filter(x=>x!==TODAY_STR).concat(TODAY_STR).slice(-60);store(data)};
+const streak=()=>{
+  const set=new Set(data.days||[]);const d=new Date(now);
+  if(!set.has(dstr(d)))d.setDate(d.getDate()-1);
+  let n=0;while(set.has(dstr(d))){n++;d.setDate(d.getDate()-1)}return n;
+};
+// 화분 그림 좌표(viewBox 21 20 58 79) → .head 안 픽셀 좌표
+const K=40/58;
+const potPt=(x,y)=>{const p=$('pot');return {x:p.offsetLeft+(x-21)*K,y:p.offsetTop+56-79*K+(y-20)*K}};
+const fx=(html,w,h)=>{const el=document.createElement('div');el.className='fx';el.style.width=w+'px';el.style.height=h+'px';el.innerHTML=html;document.querySelector('.head').appendChild(el);return el};
+const place=(el,x,y,r=0)=>{el.style.transform='translate('+(x-el.offsetWidth/2).toFixed(1)+'px,'+(y-el.offsetHeight/2).toFixed(1)+'px) rotate('+r.toFixed(1)+'deg)'};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
+
+// 1. 화분 쓰다듬기: 흔들리며 눈웃음, 연속으로 누를수록 볼이 빨개짐
+let taps=0,tapT,hapT;
+const pet=()=>{
+  const p=$('pot');taps=Math.min(taps+1,5);clearTimeout(tapT);tapT=setTimeout(()=>{taps=0;p.style.removeProperty('--bl');p.style.removeProperty('--bs')},1600);
+  p.style.setProperty('--bl',Math.min(1,.8+taps*.05));p.style.setProperty('--bs',1+taps*.18);
+  p.classList.add('happy');clearTimeout(hapT);hapT=setTimeout(()=>p.classList.remove('happy'),1200);
+  if(!reduce){p.classList.remove('wig');void p.offsetWidth;p.classList.add('wig')}
+};
+
+// 6. 열매 수확: 열매 단계에서 화분을 길게 누르면 열매가 톡 떨어짐
+const harvest=()=>{
+  if(stageOf(heard().length)<6)return false;
+  const el=fx('<svg viewBox="0 0 12 12" width="10" height="10"><circle cx="6" cy="6.5" r="4.8" fill="#e8574a"/><ellipse cx="4.4" cy="4.8" rx="1.3" ry=".9" fill="#fff" opacity=".6"/></svg>',10,10);
+  const a=potPt(60,28),g=potPt(70,96);
+  if(reduce){place(el,g.x,g.y-4)}else{
+    const t0=performance.now();
+    const st=n=>{const k=Math.min(1,(n-t0)/900);let y;
+      if(k<.6){const q=k/.6;y=a.y+(g.y-4-a.y)*q*q}else{const q=(k-.6)/.4;y=g.y-4-Math.sin(q*Math.PI)*6}
+      place(el,a.x+(g.x+6-a.x)*k,y,k*220);if(k<1)requestAnimationFrame(st)};
+    requestAnimationFrame(st);
+  }
+  setTimeout(()=>{el.style.transition='opacity .6s';el.style.opacity='0';setTimeout(()=>el.remove(),700)},1800);
+  toast('이번 달도 수고했어요');return true;
+};
+{
+  const p=$('pot');let lp,long=false;
+  p.addEventListener('pointerdown',()=>{long=false;clearTimeout(lp);lp=setTimeout(()=>{long=harvest()},600)});
+  ['pointerup','pointerleave','pointercancel'].forEach(e=>p.addEventListener(e,()=>clearTimeout(lp)));
+  p.addEventListener('click',()=>{if(!long)pet();long=false});
+  p.addEventListener('contextmenu',e=>e.preventDefault());
+}
+
+// 2. 31장을 들은 날: 흰나비가 날아와 잎에 앉음
+let bfEl=null,bfRaf;
+const BF='<svg viewBox="-17 -12 34 26" width="26" height="20" style="overflow:visible"><g class="wl"><path d="M0 0C-8-10-17-9-15-2C-14 3-7 4 0 1Z" fill="#fff"/><path d="M0 1C-6 3-11 8-8 11C-5 13-1 8 0 3Z" fill="#fff"/></g><g class="wr"><path d="M0 0C8-10 17-9 15-2C14 3 7 4 0 1Z" fill="#fff"/><path d="M0 1C6 3 11 8 8 11C5 13 1 8 0 3Z" fill="#fff"/></g><ellipse cx="0" cy="3" rx="1.6" ry="6" fill="#3b2f2a"/><path d="M-.5-2.5Q-3-7-5-8M.5-2.5Q3-7 5-8" stroke="#3b2f2a" stroke-width=".8" fill="none" stroke-linecap="round"/></svg>';
+const landPt=()=>{const i=stageOf(heard().length);return i>=3?potPt(67,41):i===2?potPt(65,50):potPt(68,63)};
+const butterfly=fly=>{
+  cancelAnimationFrame(bfRaf);if(bfEl)bfEl.remove();
+  bfEl=fx(BF,26,20);bfEl.style.filter='drop-shadow(0 1px 1px rgba(80,50,30,.18))';
+  const wl=bfEl.querySelector('.wl'),wr=bfEl.querySelector('.wr'),L=landPt();
+  const hr=document.querySelector('.head').getBoundingClientRect();
+  const S={x:innerWidth-hr.left+30,y:-hr.top-30};
+  const DUR=fly&&!reduce?4200:0,t0=performance.now();
+  const rest=n=>{const c=(n%3000)/3000;return c<.25?1-.75*Math.sin(c/.25*Math.PI):1};
+  const step=n=>{
+    const k=DUR?Math.min(1,(n-t0)/DUR):1,e=1-Math.pow(1-k,2.2),w=1-e;
+    const x=S.x+(L.x-S.x)*e+Math.sin(e*Math.PI*2.2)*40*w;
+    const y=S.y+(L.y-S.y)*e+Math.sin(e*Math.PI*3)*22*w+(k<1?Math.sin(n/110)*2.5*w:0);
+    place(bfEl,x,y,k<1?Math.sin(n/260)*14*w:-8);
+    const f=k<1?.35+.65*Math.abs(Math.cos(n/55)):rest(n);
+    wl.setAttribute('transform','scale('+f.toFixed(3)+' 1)');wr.setAttribute('transform','scale('+f.toFixed(3)+' 1)');
+    if(!reduce)bfRaf=requestAnimationFrame(step);
+  };
+  bfRaf=requestAnimationFrame(step);
+};
+
+// 4. 7일 연속으로 들으면: 무당벌레가 화분 테두리에 올라와 앉음 (하루 빠지면 사라짐)
+let bugEl=null;
+const BUG='<svg viewBox="-6 -7 12 13" width="10" height="11"><circle cx="0" cy="-3.6" r="2.2" fill="#3b2f2a"/><ellipse cx="0" cy="0" rx="4.6" ry="4" fill="#e8574a"/><path d="M0-4V4" stroke="#3b2f2a" stroke-width=".8"/><circle cx="-2.2" cy="-.6" r=".9" fill="#3b2f2a"/><circle cx="2" cy="1.2" r=".9" fill="#3b2f2a"/><circle cx="-1.6" cy="2.2" r=".7" fill="#3b2f2a"/></svg>';
+const ladybug=crawl=>{
+  if(bugEl)bugEl.remove();bugEl=fx(BUG,10,11);
+  const E=potPt(67,62.5),S=potPt(72,95);
+  if(!crawl||reduce){place(bugEl,E.x,E.y,-20);return}
+  const t0=performance.now();
+  const st=n=>{const k=Math.min(1,(n-t0)/2200),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    place(bugEl,S.x+(E.x-S.x)*e+Math.sin(k*30)*.3,S.y+(E.y-S.y)*e,k<.9?-20+Math.sin(k*40)*6:-20);
+    if(k<1)requestAnimationFrame(st)};
+  requestAnimationFrame(st);
+};
+
+// 3. 새벽(4~6시)이나 밤(10시~새벽 4시)에 들으면: 하늘에 해나 별
+const sky=()=>{
+  const h=new Date().getHours(),el=$('sky');
+  const night=h>=22||h<4,dawn=h>=4&&h<6;
+  if(!night&&!dawn||el.classList.contains('on'))return;
+  el.innerHTML=night?[[12,40,0],[26,92,.8],[78,30,1.5],[88,110,.4],[62,70,2]].map(([x,y,d])=>'<i class="st" style="left:'+x+'%;top:'+y+'px;animation-delay:'+d+'s"></i>').join(''):'<i class="sun"></i>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
 };
 
 // 플레이어
@@ -232,7 +353,7 @@ if(embedOk){
     player=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1,start:st||undefined,end:en||undefined},
       events:{onReady:()=>{ready=true;tick()},
         onStateChange:e=>{
-          if(e.data===1){setPlaying(true);$('tip').textContent='';clearInterval(timer);timer=setInterval(tick,500)}
+          if(e.data===1){setPlaying(true);sky();$('tip').textContent='';clearInterval(timer);timer=setInterval(tick,500)}
           else{if(e.data===2||e.data===0||e.data===5)setPlaying(false);clearInterval(timer);tick()}
           if(e.data===0&&!credited){credited=true;markHeard(ch)}
         }}});
@@ -260,6 +381,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('today').addEventListener('click',()=>{openSheet(false);go(TODAY)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openSheet(false)});
 renderGarden(false);render();
+requestAnimationFrame(()=>{if(data.b31===TODAY_STR)butterfly(true);if(streak()>=7)ladybug(false)});
 }
 </script>
 </body>
