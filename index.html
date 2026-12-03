@@ -79,11 +79,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .sheet h2 button{border:0;background:none;color:var(--mute);font:16px "Gowun Dodum";min-height:44px;cursor:pointer}
 .sheet .cap{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.grid button{position:relative;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px "Jua";cursor:pointer}
-.grid .heard{background:#e5f3dc;border-color:#cfe8c0;color:#3f7a2f}
-:root[data-theme=dark] .grid .heard{background:#2f4127;border-color:#3c5432;color:#bfe3ae}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .grid .heard{background:#2f4127;border-color:#3c5432;color:#bfe3ae}}
-.grid .heard::after{content:"";position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50% 0;background:var(--leaf);transform:rotate(45deg)}
+.grid button{position:relative;isolation:isolate;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px "Jua";cursor:pointer}
+.grid .heard{color:#fff}
+/* 들은 장: 가운데 비스듬한 나뭇잎 위에 흰 숫자 */
+.grid .heard::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:-1;
+ background:var(--leaf);border-radius:2px 100%;transform:rotate(8deg)}
 .grid .today{border-color:var(--sun)}
 .grid .cur{outline:3px solid var(--ink);outline-offset:-1px}
 .back{margin-top:12px;width:100%;min-height:48px;border-radius:16px;border:0;background:var(--soft);color:var(--ink);font:16px "Jua";cursor:pointer}
