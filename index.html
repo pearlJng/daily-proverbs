@@ -8,81 +8,118 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="잠언">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f6efe3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d1916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf5ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1c18" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 조용한 오디오 성경 앱, 군더더기 없음
-   IDEA: 크림색 종이 위 성경 낭독 플레이어 (참고 이미지 톤)
-   PICTURE: 영상 + 빨간 진행바와 재생 컨트롤이 화면의 주인공
-   COLOUR and TYPE: 크림 #f6efe3, 먹색 #2b2420, 빨강 포인트 #c0392b / Gowun Batang 제목 + Noto Sans KR 본문
-     크기 32 · 20 · 16 · 13 / 행간 1.2 · 1.5 / 자간 -0.01em 통일
-   LAYOUT: 한 열 · 위 챕터 알약, 가운데 제목·영상, 아래 고정 플레이어 */
+/* VOICE: 둘이 함께 키우는 작은 화분, 귀엽고 다정하게
+   IDEA: 창가의 화분 — 잠언을 들을 때마다 물을 주고, 한 달이면 열매가 맺힘
+   PICTURE: 단계별로 자라는 화분 일러스트 + 동글동글한 재생 플레이어
+   COLOUR and TYPE: 크림 #fbf5ea, 잎 초록 #6fae5a, 화분 살구 #ec9a6c, 열매 빨강 #e8574a
+     Title 28 Jua / Sub 20 Jua / Body 16 Gowun Dodum / Caption 13 Gowun Dodum · 행간 1.3, 1.5 · 자간 -0.01em 통일
+   LAYOUT: 한 열 · 장 알약 → 제목 → 화분 카드 → 영상 → 하단 고정 플레이어 */
 :root{color-scheme:light dark;
---bg:light-dark(#f6efe3,#1d1916);--ink:light-dark(#2b2420,#f1e8da);--mute:light-dark(#8a7d70,#a89a8a);
---line:light-dark(#e4d8c6,#3a322b);--pill:light-dark(#ebe1d1,#2e2722);--red:#c0392b;--panel:light-dark(#fbf7f0,#25201b)}
+--bg:light-dark(#fbf5ea,#1f1c18);--ink:light-dark(#3b2f2a,#f3ebdf);--mute:light-dark(#9a8a7c,#a99c8d);
+--card:light-dark(#fffdf8,#2a2621);--line:light-dark(#efe4d3,#3a342d);--soft:light-dark(#f3ead9,#332e28);
+--leaf:#6fae5a;--leafD:#4f8f3d;--pot:#ec9a6c;--potD:#d47e52;--fruit:#e8574a;--pink:#f4a7b9;--sun:#f6c453}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;letter-spacing:-.01em;
  display:flex;flex-direction:column;min-height:100dvh;overflow-x:clip;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-.wrap{width:100%;max-width:520px;margin:0 auto;padding:0 22px}
-.bar{display:flex;align-items:center;justify-content:center;padding:14px 0 6px;position:relative}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--pill);color:var(--ink);font:500 13px/1.2 "Noto Sans KR";letter-spacing:-.01em;cursor:pointer}
+.wrap{width:100%;max-width:480px;margin:0 auto;padding:0 20px}
+.j{font-family:"Jua",system-ui,sans-serif;font-weight:400}
+.bar{display:flex;justify-content:center;padding:14px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font:16px/1.3 "Jua";letter-spacing:-.01em;cursor:pointer}
 .pill svg{width:12px;height:12px}
 main{flex:1}
-.date{color:var(--mute);font-size:13px;line-height:1.2;margin:22px 0 8px}
-h1{font:700 32px/1.2 "Gowun Batang",serif;letter-spacing:-.01em;margin:0}
-.by{color:var(--mute);font-size:13px;line-height:1.5;margin:8px 0 22px}
-.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
-.video iframe,.video #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video .alt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#f1e8da;padding:16px;
- background:linear-gradient(160deg,#3a2f28,#1d1916)}
-.video .alt a{color:#fff;font-weight:500}
-.tip{font-size:13px;color:var(--mute);margin:10px 0 0;min-height:1.5em;text-align:center}
-.player{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);
- padding:16px 0 calc(18px + env(safe-area-inset-bottom));margin-top:24px}
-.now{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.now b{font:700 20px/1.2 "Gowun Batang",serif;letter-spacing:-.01em}
-.now a{font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.prog{margin-top:16px;height:20px;position:relative;cursor:pointer;touch-action:none}
-.prog i{position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;background:var(--line)}
-.prog i+i{right:auto;width:0;background:var(--red)}
-.prog s{position:absolute;top:5px;left:0;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--red)}
-.times{display:flex;justify-content:space-between;font-size:13px;line-height:1.2;color:var(--mute);font-variant-numeric:tabular-nums}
-.ctrl{display:flex;justify-content:center;align-items:center;gap:36px;margin-top:10px}
-.ctrl button{border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;width:52px;height:52px;border-radius:50%}
-.ctrl button:disabled{opacity:.3}
-.ctrl .big{width:72px;height:72px}
-.ctrl svg{width:30px;height:30px}.ctrl .big svg{width:46px;height:46px}
-button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.sheet{position:fixed;inset:0;background:rgba(20,16,13,.45);display:none;align-items:flex-end;z-index:9}
+.date{color:var(--mute);font-size:13px;line-height:1.3;margin:16px 0 2px}
+h1{font:28px/1.3 "Jua";letter-spacing:-.01em;margin:0}
+/* 화분 카드 */
+.garden{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:12px 16px 12px 10px;margin:16px 0}
+.pot{width:96px;height:96px;flex:none}
+.pot svg{width:100%;height:100%;overflow:visible}
+.pot.pop svg{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.15) rotate(-4deg)}70%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}
+.gi{flex:1}
+.stage{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stage b{font:20px/1.3 "Jua";letter-spacing:-.01em}
+.lv{font:13px/1.3 "Jua";background:var(--leaf);color:#fff;border-radius:999px;padding:3px 9px}
+.gi p{margin:2px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+.meter{height:10px;border-radius:999px;background:var(--soft);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8fca76,var(--leaf));transition:width .6s}
+.basket{display:flex;gap:4px;align-items:center;margin-top:8px;font-size:13px;line-height:1.3;color:var(--mute);flex-wrap:wrap}
+.basket svg{width:14px;height:14px}
+/* 영상 */
+.video{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#2a2621;border:3px solid var(--card);box-shadow:0 6px 18px rgba(80,50,30,.12)}
+.video #yt,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .alt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#f3ebdf;padding:16px}
+.video .alt a{color:#fff}
+.tip{font-size:13px;line-height:1.5;color:var(--mute);margin:8px 0 0;min-height:1.5em;text-align:center}
+/* 플레이어 */
+.player{position:sticky;bottom:0;background:var(--card);border-radius:28px 28px 0 0;box-shadow:0 -4px 20px rgba(80,50,30,.08);
+ padding:16px 0 calc(16px + env(safe-area-inset-bottom));margin-top:18px}
+.now{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.now b{font:20px/1.3 "Jua";letter-spacing:-.01em}
+.now a{font-size:13px;line-height:1.3;color:var(--mute);white-space:nowrap;text-decoration:none;background:var(--soft);border-radius:999px;padding:6px 12px}
+.prog{margin-top:14px;height:22px;position:relative;cursor:pointer;touch-action:none}
+.prog i{position:absolute;left:0;right:0;top:8px;height:6px;border-radius:999px;background:var(--soft)}
+.prog i+i{right:auto;width:0;background:var(--leaf)}
+.prog s{position:absolute;top:3px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:3px solid var(--leaf)}
+.times{display:flex;justify-content:space-between;font-size:13px;line-height:1.3;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:8px}
+.ctrl button{border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;width:52px;height:52px;border-radius:50%}
+.ctrl button:disabled{opacity:.35}
+.ctrl .big{width:76px;height:76px;background:var(--leaf);color:#fff;box-shadow:0 6px 0 var(--leafD);transition:transform .1s}
+.ctrl .big:active{transform:translateY(3px);box-shadow:0 3px 0 var(--leafD)}
+.ctrl svg{width:24px;height:24px}.ctrl .big svg{width:36px;height:36px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* 장 선택 */
+.sheet{position:fixed;inset:0;background:rgba(40,28,20,.4);display:none;align-items:flex-end;z-index:9}
 .sheet.on{display:flex}
-.sheet .in{width:100%;max-width:520px;margin:0 auto;background:var(--bg);border-radius:20px 20px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom))}
-.sheet h2{font:700 20px/1.2 "Gowun Batang",serif;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center}
-.sheet h2 button{border:0;background:none;color:var(--mute);font:400 16px "Noto Sans KR";min-height:44px;cursor:pointer}
+.sheet .in{width:100%;max-width:480px;margin:0 auto;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{font:20px/1.3 "Jua";margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+.sheet h2 button{border:0;background:none;color:var(--mute);font:16px "Gowun Dodum";min-height:44px;cursor:pointer}
+.sheet .cap{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.grid button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 16px "Noto Sans KR";cursor:pointer}
-.grid .cur{background:var(--ink);color:var(--bg);border-color:transparent}
-.grid .today{border-color:var(--red);color:var(--red)}
-.grid .cur.today{color:var(--bg)}
-.back{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--pill);color:var(--ink);font:500 16px "Noto Sans KR";cursor:pointer}
+.grid button{position:relative;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px "Jua";cursor:pointer}
+.grid .heard{background:#e5f3dc;border-color:#cfe8c0;color:#3f7a2f}
+:root[data-theme=dark] .grid .heard{background:#2f4127;border-color:#3c5432;color:#bfe3ae}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .grid .heard{background:#2f4127;border-color:#3c5432;color:#bfe3ae}}
+.grid .heard::after{content:"";position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50% 0;background:var(--leaf);transform:rotate(45deg)}
+.grid .today{border-color:var(--sun)}
+.grid .cur{outline:3px solid var(--ink);outline-offset:-1px}
+.back{margin-top:12px;width:100%;min-height:48px;border-radius:16px;border:0;background:var(--soft);color:var(--ink);font:16px "Jua";cursor:pointer}
+/* 축하 */
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-140%);background:var(--card);border:2px solid var(--line);
+ border-radius:999px;padding:10px 18px;font:16px/1.3 "Jua";box-shadow:0 8px 24px rgba(80,50,30,.15);transition:transform .4s,opacity .4s;z-index:10;white-space:nowrap;opacity:0;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){.pot.pop svg{animation:none}.toast,.meter i{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap bar">
   <button class="pill" id="pill" type="button" aria-haspopup="dialog"><span id="pillTxt">잠언 1장</span>
-  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
 </div>
 
 <main class="wrap">
   <p class="date" id="date"></p>
   <h1 id="title">오늘의 잠언</h1>
-  <p class="by">김성윤 아나운서 낭독 · 극동방송</p>
+
+  <section class="garden" aria-label="이번 달 화분">
+    <div class="pot" id="pot"></div>
+    <div class="gi">
+      <div class="stage"><b id="stageName">씨앗</b><span class="lv" id="lv">Lv.1</span></div>
+      <p id="stageMsg"></p>
+      <div class="meter" role="progressbar" aria-label="다음 단계까지" aria-valuemin="0" aria-valuemax="100"><i id="meter"></i></div>
+      <div class="basket" id="basket"></div>
+    </div>
+  </section>
+
   <div class="video" id="video"><div id="yt"></div></div>
   <p class="tip" id="tip"></p>
 </main>
@@ -93,9 +130,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
     <div class="prog" id="prog" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><i id="fill"></i><s id="knob"></s></div>
     <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
     <div class="ctrl">
-      <button type="button" id="prev" aria-label="이전 장"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg></button>
-      <button type="button" class="big" id="play" aria-label="재생"><svg viewBox="0 0 24 24" fill="currentColor" id="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-      <button type="button" id="next" aria-label="다음 장"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
+      <button type="button" id="prev" aria-label="이전 장"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 7.2v9.6a.8.8 0 0 1-1.3.6L3.6 12.6a.8.8 0 0 1 0-1.2l6.1-4.8a.8.8 0 0 1 1.3.6zM20.5 7.2v9.6a.8.8 0 0 1-1.3.6l-6.1-4.8a.8.8 0 0 1 0-1.2l6.1-4.8a.8.8 0 0 1 1.3.6z"/></svg></button>
+      <button type="button" class="big" id="play" aria-label="재생"><svg viewBox="0 0 24 24" fill="currentColor" id="playIco"><path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.8 1l10-6.4a1.2 1.2 0 0 0 0-2l-10-6.4A1.2 1.2 0 0 0 8 5.6z"/></svg></button>
+      <button type="button" id="next" aria-label="다음 장"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 7.2v9.6a.8.8 0 0 0 1.3.6l6.1-4.8a.8.8 0 0 0 0-1.2l-6.1-4.8a.8.8 0 0 0-1.3.6zM3.5 7.2v9.6a.8.8 0 0 0 1.3.6l6.1-4.8a.8.8 0 0 0 0-1.2L4.8 6.6a.8.8 0 0 0-1.3.6z"/></svg></button>
     </div>
   </div>
 </section>
@@ -103,10 +140,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="장 선택">
   <div class="in">
     <h2>잠언 장 선택 <button type="button" id="close">닫기</button></h2>
+    <p class="cap">초록 잎은 이번 달에 들은 장이에요</p>
     <div class="grid" id="grid"></div>
     <button type="button" class="back" id="today">오늘 장으로</button>
   </div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -118,46 +157,114 @@ const CH=[null,
  [FULL,3169,3371],[FULL,3371,3525],[FULL,3525,3736],[FULL,3736,3942],
  ['5QKBSfPY10E'],['v6vxOZEmivs'],['T4PERAUAddc'],['Kwx0PLlFLHI'],['SICkmNtcY28'],['uRXkCpqyqR4'],['99Oivbat0wY'],['CYhw0po-_Iw'],
  ['dEw28YMLq60'],['h8siVQIenPQ'],[FULL,5959,6175]];
+
+// 성장 단계: 이번 달에 들은 장 수 기준
+const STAGES=[
+ {n:'씨앗',at:0,msg:'오늘 한 장 들으면 싹이 터요'},
+ {n:'새싹',at:1,msg:'싹이 났어요! 조금씩 자라는 중'},
+ {n:'줄기',at:5,msg:'줄기가 쑥쑥 올라오고 있어요'},
+ {n:'잎',at:10,msg:'잎이 무성해졌어요'},
+ {n:'꽃봉오리',at:15,msg:'곧 꽃이 필 것 같아요'},
+ {n:'꽃',at:20,msg:'꽃이 활짝 피었어요'},
+ {n:'열매',at:25,msg:'열매가 맺혔어요! 바구니에 담겼어요'}];
+
 const $=id=>document.getElementById(id);
+const KEY='proverbs-garden-v1';
+const pad=n=>String(n).padStart(2,'0');
 const now=new Date();
+const MONTH=now.getFullYear()+'-'+pad(now.getMonth()+1);
 const TODAY=Math.min(now.getDate(),31);
-let ch=TODAY,player=null,ready=false,timer=null,playing=false;
+const loadData=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const store=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let data=Object.assign({months:{}},loadData());
+const heard=()=>data.months[MONTH]||[];
+const stageOf=c=>{let i=0;STAGES.forEach((s,k)=>{if(c>=s.at)i=k});return i};
+const fruits=()=>Object.values(data.months).filter(a=>a.length>=STAGES[6].at).length;
+
+// 화분 그림 (단계별)
+const leaf=(x,y,r,s=1)=>'<path d="M'+x+' '+y+'c'+(-10*s)+' -2 '+(-16*s)+' -9 '+(-17*s)+' -16c'+(8*s)+' -1 '+(15*s)+' 4 '+(17*s)+' 16z" fill="var(--leaf)" transform="rotate('+r+' '+x+' '+y+')"/>';
+const potSvg=i=>{
+  let p='';
+  const stemTop=[0,58,46,34,26,24,24][i];
+  if(i===0)p+='<ellipse cx="50" cy="66" rx="5" ry="3.5" fill="#8a5a3c"/><path d="M47 64c2-2 4-2 6 0" stroke="#b07a55" stroke-width="1.2" fill="none"/>';
+  if(i>=1)p+='<path d="M50 68 Q'+(i>2?52:50)+' '+((68+stemTop)/2)+' 50 '+stemTop+'" stroke="var(--leafD)" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+  if(i===1)p+=leaf(50,59,-20)+leaf(50,59,20,-1);
+  if(i>=2)p+=leaf(50,56,-25)+leaf(50,52,25,-1);
+  if(i>=3)p+=leaf(50,44,-30)+leaf(50,40,30,-1);
+  if(i===4)p+='<ellipse cx="50" cy="'+(stemTop-4)+'" rx="5.5" ry="7" fill="var(--pink)"/><path d="M45 '+(stemTop-1)+'q5 4 10 0" stroke="var(--leaf)" stroke-width="2.4" fill="none"/>';
+  if(i===5){const c=stemTop-6;for(let a=0;a<5;a++)p+='<ellipse cx="50" cy="'+(c-7)+'" rx="5" ry="7" fill="var(--pink)" transform="rotate('+a*72+' 50 '+c+')"/>';p+='<circle cx="50" cy="'+c+'" r="4.5" fill="var(--sun)"/>'}
+  if(i===6){[[50,18],[40,28],[60,28]].forEach(([x,y])=>{p+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="var(--fruit)"/><ellipse cx="'+(x-2.5)+'" cy="'+(y-2.5)+'" rx="2" ry="1.4" fill="#fff" opacity=".6"/><path d="M'+x+' '+(y-7)+'q2-3 5-3" stroke="var(--leafD)" stroke-width="1.8" fill="none" stroke-linecap="round"/>'})}
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+   '<ellipse cx="50" cy="96" rx="28" ry="3.5" fill="#000" opacity=".07"/>'+p+
+   '<path d="M27 70h46l-5 24a4 4 0 0 1-4 3H36a4 4 0 0 1-4-3z" fill="var(--pot)"/>'+
+   '<rect x="24" y="64" width="52" height="10" rx="5" fill="var(--potD)"/>'+
+   '<ellipse cx="50" cy="66.5" rx="22" ry="3" fill="#7a4e33"/>'+
+   '<circle cx="42" cy="84" r="1.6" fill="#3b2f2a"/><circle cx="58" cy="84" r="1.6" fill="#3b2f2a"/>'+
+   '<path d="M47 87q3 2.6 6 0" stroke="#3b2f2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
+   '<ellipse cx="38.5" cy="88" rx="2.6" ry="1.5" fill="#f4a7b9" opacity=".8"/><ellipse cx="61.5" cy="88" rx="2.6" ry="1.5" fill="#f4a7b9" opacity=".8"/></svg>';
+};
+const fruitIco='<svg viewBox="0 0 14 14"><circle cx="7" cy="8" r="5" fill="#e8574a"/><path d="M7 3q1-2 3-2" stroke="#4f8f3d" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
+
+const renderGarden=(bump)=>{
+  const c=heard().length,i=stageOf(c),nx=STAGES[i+1];
+  $('pot').innerHTML=potSvg(i);
+  if(bump){$('pot').classList.remove('pop');void $('pot').offsetWidth;$('pot').classList.add('pop')}
+  $('stageName').textContent=(now.getMonth()+1)+'월의 '+STAGES[i].n;
+  const f=fruits();$('lv').textContent='Lv.'+(f+1);
+  $('stageMsg').textContent=STAGES[i].msg+(nx?' · '+nx.n+'까지 '+(nx.at-c)+'장':'');
+  const lo=STAGES[i].at,hi=nx?nx.at:lo;const p=nx?((c-lo)/(hi-lo))*100:100;
+  $('meter').style.width=p+'%';$('meter').parentElement.setAttribute('aria-valuenow',Math.round(p));
+  $('basket').innerHTML=f?'모은 열매 '+fruitIco.repeat(Math.min(f,12))+(f>12?' ×'+f:''):'이번 달 들은 장 '+c+'개';
+};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
+const markHeard=c=>{
+  const h=heard();if(h.includes(c))return;
+  const before=stageOf(h.length);h.push(c);data.months[MONTH]=h;store(data);
+  const after=stageOf(h.length);
+  renderGarden(true);renderGrid();
+  toast(after>before?STAGES[after].n+'(으)로 자랐어요!':'잠언 '+c+'장, 물 한 방울 주었어요');
+};
+
+// 플레이어
+let ch=TODAY,player=null,ready=false,timer=null,playing=false,credited=false;
 const days=['일','월','화','수','목','금','토'];
 $('date').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일 '+days[now.getDay()]+'요일';
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ytUrl=c=>{const [id,st]=CH[c];return 'https://www.youtube.com/watch?v='+id+(st?'&t='+st+'s':'')};
-const ICON_PLAY='<path d="M7 4.5v15l13-7.5z"/>',ICON_PAUSE='<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>';
+const ICON_PLAY='<path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.8 1l10-6.4a1.2 1.2 0 0 0 0-2l-10-6.4A1.2 1.2 0 0 0 8 5.6z"/>',ICON_PAUSE='<rect x="6" y="5" width="4.4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.4"/>';
 const setPlaying=p=>{playing=p;$('playIco').innerHTML=p?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',p?'일시정지':'재생')};
-
+const renderGrid=()=>{
+  const h=heard();
+  $('grid').innerHTML=Array.from({length:31},(_,i)=>i+1).map(n=>
+    '<button type="button" data-ch="'+n+'" class="'+(h.includes(n)?'heard ':'')+(n===ch?'cur ':'')+(n===TODAY?'today':'')+'" aria-label="잠언 '+n+'장'+(n===TODAY?', 오늘':'')+(h.includes(n)?', 들음':'')+'">'+n+'</button>').join('');
+};
 const render=()=>{
-  $('pillTxt').textContent='잠언 '+ch+'장';
-  $('nowTxt').textContent='잠언 '+ch+'장';
+  $('pillTxt').textContent='잠언 '+ch+'장';$('nowTxt').textContent='잠언 '+ch+'장';
   $('title').textContent=ch===TODAY?'오늘의 잠언':'잠언 '+ch+'장';
   $('ytLink').href=ytUrl(ch);
   const al=$('altLink');if(al){al.href=ytUrl(ch);al.textContent='유튜브에서 잠언 '+ch+'장 듣기'}
   $('prev').disabled=ch<=1;$('next').disabled=ch>=31;
-  $('grid').innerHTML=Array.from({length:31},(_,i)=>i+1).map(n=>
-    '<button type="button" data-ch="'+n+'" class="'+(n===ch?'cur ':'')+(n===TODAY?'today':'')+'" aria-label="잠언 '+n+'장'+(n===TODAY?' (오늘)':'')+'">'+n+'</button>').join('');
-  setProg(0,0);
+  renderGrid();setProg(0,0);credited=false;
 };
 const seg=()=>{const [,st,en]=CH[ch];const d=player&&ready?player.getDuration():0;return {st:st||0,en:en||d}};
 const setProg=(t,d)=>{
-  const p=d>0?Math.min(100,t/d*100):0;
+  const p=d>0?Math.min(100,Math.max(0,t/d*100)):0;
   $('fill').style.width=p+'%';$('knob').style.left=p+'%';
   $('cur').textContent=fmt(t);$('dur').textContent=fmt(d);$('prog').setAttribute('aria-valuenow',Math.round(p));
 };
-const tick=()=>{if(!ready)return;const {st,en}=seg();const t=player.getCurrentTime()-st;setProg(t,en-st)};
-
-const load=(play)=>{
-  render();
-  if(!ready){return}
+const tick=()=>{
+  if(!ready)return;const {st,en}=seg();const t=player.getCurrentTime()-st,d=en-st;setProg(t,d);
+  if(!credited&&d>0&&t/d>=.9){credited=true;markHeard(ch)}
+};
+const load=play=>{
+  render();if(!ready)return;
   const [id,st,en]=CH[ch];const o={videoId:id};if(st)o.startSeconds=st;if(en)o.endSeconds=en;
   play?player.loadVideoById(o):player.cueVideoById(o);
 };
 const go=c=>{if(c<1||c>31)return;ch=c;load(playing)};
 
-// 유튜브 플레이어 (앱 안에서 바로 재생). 미리보기처럼 영상을 넣을 수 없는 곳에서는 유튜브로 여는 버튼으로 대체
 const embedOk=(()=>{try{return window.self===window.top}catch(e){return false}})();
+function fallback(){$('video').innerHTML='<div class="alt"><div>여기서는 영상을 바로 띄울 수 없어요.<br><a id="altLink" href="'+ytUrl(ch)+'" target="_blank" rel="noopener">유튜브에서 잠언 '+ch+'장 듣기</a></div></div>'}
 if(embedOk){
   window.onYouTubeIframeAPIReady=()=>{
     const [id,st,en]=CH[ch];
@@ -166,21 +273,17 @@ if(embedOk){
         onStateChange:e=>{
           if(e.data===1){setPlaying(true);$('tip').textContent='';clearInterval(timer);timer=setInterval(tick,500)}
           else{if(e.data===2||e.data===0||e.data===5)setPlaying(false);clearInterval(timer);tick()}
-          if(e.data===0&&ch<31&&ch===TODAY){$('tip').textContent='오늘 장을 다 들었어요'}
+          if(e.data===0&&!credited){credited=true;markHeard(ch)}
         }}});
   };
-  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
-  s.onerror=()=>fallback();document.body.appendChild(s);
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=fallback;document.body.appendChild(s);
 }else fallback();
-function fallback(){
-  $('video').innerHTML='<div class="alt"><div>여기서는 영상을 바로 띄울 수 없어요.<br><a id="altLink" href="'+ytUrl(ch)+'" target="_blank" rel="noopener">유튜브에서 잠언 '+ch+'장 듣기</a></div></div>';
-}
 
 $('play').addEventListener('click',()=>{
   if(!ready){const a=document.createElement('a');a.href=ytUrl(ch);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
   if(playing){player.pauseVideo();return}
   player.playVideo();
-  setTimeout(()=>{if(player.getPlayerState&&player.getPlayerState()!==1&&!playing)$('tip').textContent='재생이 안 되면 영상 화면을 한 번 눌러주세요'},1500);
+  setTimeout(()=>{if(!playing)$('tip').textContent='재생이 안 되면 영상 화면을 한 번 눌러주세요'},1500);
 });
 $('prev').addEventListener('click',()=>go(ch-1));
 $('next').addEventListener('click',()=>go(ch+1));
@@ -195,7 +298,7 @@ $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')openSheet(false
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openSheet(false);go(Number(b.dataset.ch))});
 $('today').addEventListener('click',()=>{openSheet(false);go(TODAY)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openSheet(false)});
-render();
+renderGarden(false);render();
 }
 </script>
 </body>
