@@ -80,12 +80,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .sheet .cap{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .grid button{position:relative;isolation:isolate;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px "Jua";cursor:pointer}
-.grid .heard{color:#fff}
-/* 들은 장: 가운데 비스듬한 나뭇잎 위에 흰 숫자 */
-.grid .heard::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:-1;
- background:var(--leaf);border-radius:2px 100%;transform:rotate(8deg)}
+.grid .heard{color:#fff;text-shadow:0 1px 1px rgba(30,70,20,.25)}
+/* 들은 장: 칸 가운데 나뭇잎(무게중심 맞춤) 위에 흰 숫자 */
+.grid .heard::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:40px;height:40px;margin:-18.8px 0 0 -21.2px;border-radius:0;transform:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M24%2076C21.5%2078.5%2020%2081.5%2019.5%2085%22%20stroke%3D%22%235fbf3c%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M84%2016C50%204%2010%2036%2024%2076C64%2090%2096%2050%2084%2016Z%22%20fill%3D%22%235fbf3c%22/%3E%3Cpath%20d%3D%22M84%2016C72%2042%2052%2062%2024%2076C64%2090%2096%2050%2084%2016Z%22%20fill%3D%22%2346a02a%22/%3E%3C/svg%3E") center/contain no-repeat}
 .grid .today{border-color:var(--sun)}
-.grid .cur{outline:3px solid var(--ink);outline-offset:-1px}
+.grid .cur{border-color:var(--leaf);background:light-dark(#eef7e6,#2c3a25);box-shadow:0 3px 0 light-dark(#cfe6c1,#24301f)}
 .back{margin-top:12px;width:100%;min-height:48px;border-radius:16px;border:0;background:var(--soft);color:var(--ink);font:16px "Jua";cursor:pointer}
 @media (prefers-reduced-motion:reduce){.pot.pop svg{animation:none}}
 </style>
